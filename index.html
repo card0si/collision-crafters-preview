@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Collision Crafters | Auto Body & Collision Repair in Elsmere, KY</title>
+<meta name="description" content="Collision Crafters: auto body and collision repair at 513 Ash St, Elsmere, KY. 35+ years of experience. Open Monday to Friday, 8:00 to 5:30.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#121418; --ink-2:#1b1e24; --steel:#2a2e36; --line:#e4e1dc; --muted:#6b6f78;
+    --paper:#f6f4f0; --white:#fff; --accent:#e8431c; --accent-2:#ff6a3d; --chrome:#c9ced6;
+    --head:'Barlow Condensed', 'Arial Narrow', sans-serif; --body:'Inter', system-ui, -apple-system, Segoe UI, sans-serif;
+    --max:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.55;font-size:16px}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:var(--head);text-transform:uppercase;letter-spacing:.02em;line-height:1}
+  .eyebrow{font-family:var(--head);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-size:.85rem}
+
+  /* preview ribbon */
+  .ribbon{background:#000;color:#bfc3ca;font-size:.75rem;text-align:center;padding:6px 12px;letter-spacing:.02em}
+  .ribbon b{color:#fff;font-weight:600}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:20;background:rgba(18,20,24,.94);backdrop-filter:blur(8px);border-bottom:1px solid #2a2e36}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+  .logo-mark{width:36px;height:36px}
+  .logo-text{font-family:var(--head);font-weight:800;font-size:1.35rem;letter-spacing:.04em;text-transform:uppercase;line-height:.9}
+  .logo-text small{display:block;font-size:.62rem;letter-spacing:.28em;color:var(--chrome);font-weight:600}
+  nav ul{display:flex;gap:28px;list-style:none}
+  nav a{color:#d5d8de;text-decoration:none;font-size:.9rem;font-weight:500}
+  nav a:hover{color:#fff}
+  .btn{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.95rem;padding:12px 20px;border-radius:4px;text-decoration:none;transition:transform .15s, background .15s;border:2px solid transparent;cursor:pointer}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-2);transform:translateY(-1px)}
+  .btn-ghost{border-color:#3a3f48;color:#fff}
+  .btn-ghost:hover{border-color:var(--chrome)}
+  .btn-sm{padding:8px 14px;font-size:.85rem}
+  @media(max-width:820px){nav ul{display:none}}
+
+  /* hero */
+  .hero{background:radial-gradient(1200px 500px at 75% 40%, #262a31 0%, var(--ink) 60%);color:#fff;overflow:hidden;position:relative}
+  .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:linear-gradient(90deg,transparent,#3a3f48,transparent)}
+  .hero-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:32px;align-items:center;padding-top:64px;padding-bottom:40px}
+  .hero h1{font-size:clamp(2.8rem,6vw,4.6rem);font-weight:800;margin:14px 0 18px}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p.lead{color:#c3c7ce;font-size:1.08rem;max-width:30rem}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .stats{display:flex;gap:0;margin-top:44px;border-top:1px solid #2f343c;padding-top:20px}
+  .stat{flex:1;padding-right:18px}
+  .stat + .stat{padding-left:18px;border-left:1px solid #2f343c}
+  .stat b{font-family:var(--head);font-size:2rem;font-weight:800;display:block;line-height:1}
+  .stat span{font-size:.8rem;color:#9aa0a9}
+  .stars{color:#ffb21e;letter-spacing:1px}
+  .scene{position:relative}
+  .scene svg{width:100%;height:auto;display:block}
+  .scene-caption{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:#8d939c;margin-top:4px;padding:0 6px}
+  .scene-caption button{background:none;border:1px solid #3a3f48;color:#c9ced6;border-radius:3px;padding:4px 10px;font-size:.75rem;cursor:pointer}
+  .scene-caption button:hover{border-color:var(--chrome)}
+  .phase{font-family:var(--head);letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent-2)}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;padding-top:32px}.scene{order:-1}}
+
+  /* animation: the repair */
+  .mist circle{opacity:0;transform-box:fill-box;transform-origin:center}
+  .scene.spraying .mist circle{animation:mist .5s linear infinite;animation-delay:var(--d)}
+  .done-badge{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .45s cubic-bezier(.2,1.6,.5,1)}
+  .scene.done .done-badge{transform:scale(1)}
+  @keyframes mist{0%{opacity:.85;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.8)}}
+
+  /* sections */
+  section{padding:80px 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:32px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(2rem,4vw,2.9rem);font-weight:800;margin-top:6px}
+  .sec-head p{color:var(--muted);max-width:28rem}
+
+  /* services tabs */
+  .tabs{display:grid;grid-template-columns:260px 1fr;border-top:2px solid var(--ink)}
+  .tablist{display:flex;flex-direction:column;border-right:1px solid var(--line)}
+  .tab{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:18px 18px 18px 0;border-bottom:1px solid var(--line);font-family:var(--head);font-weight:700;font-size:1.25rem;text-transform:uppercase;letter-spacing:.03em;color:#8a8e96;transition:color .15s, padding .2s}
+  .tab .n{font-size:.8rem;color:#b5b8be;letter-spacing:.1em}
+  .tab:hover{color:var(--ink)}
+  .tab[aria-selected="true"]{color:var(--ink);padding-left:12px;box-shadow:inset 4px 0 0 var(--accent)}
+  .tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+  .panel{padding:28px 0 8px 40px;display:grid;grid-template-columns:1fr 200px;gap:32px;align-items:start}
+  .panel[hidden]{display:none}
+  .panel h3{font-size:1.9rem;font-weight:800;margin-bottom:10px}
+  .panel p{color:#3f434b;margin-bottom:16px}
+  .checks{list-style:none;columns:2;column-gap:24px}
+  .checks li{padding:6px 0 6px 26px;position:relative;font-size:.95rem;break-inside:avoid}
+  .checks li::before{content:"";position:absolute;left:0;top:12px;width:14px;height:8px;border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg)}
+  .panel svg{width:100%;height:auto}
+  @media(max-width:820px){
+    .tabs{grid-template-columns:1fr}.tablist{flex-direction:row;overflow-x:auto;border-right:0}
+    .tab{padding:14px 16px;white-space:nowrap;border-bottom:3px solid transparent}.tab .n{display:none}
+    .tab[aria-selected="true"]{box-shadow:none;border-bottom-color:var(--accent);padding-left:16px}
+    .panel{padding:24px 0 0;grid-template-columns:1fr}.panel svg{display:none}.checks{columns:1}
+  }
+
+  /* process */
+  .process{background:var(--ink);color:#fff}
+  .process .sec-head p{color:#9aa0a9}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);position:relative;counter-reset:s}
+  .steps::before{content:"";position:absolute;top:22px;left:22px;right:22px;height:2px;background:repeating-linear-gradient(90deg,#3a3f48 0 10px,transparent 10px 18px)}
+  .step{position:relative;padding-right:24px}
+  .step .dot{width:46px;height:46px;border-radius:50%;background:var(--ink);border:2px solid var(--accent);display:grid;place-items:center;font-family:var(--head);font-weight:800;font-size:1.2rem;position:relative;margin-bottom:18px}
+  .step h3{font-size:1.3rem;font-weight:700;margin-bottom:6px}
+  .step p{color:#a9aeb6;font-size:.92rem}
+  @media(max-width:820px){.steps{grid-template-columns:1fr 1fr;gap:32px 16px}.steps::before{display:none}}
+
+  /* reviews */
+  .reviews-grid{display:grid;grid-template-columns:280px 1fr;gap:56px;align-items:start}
+  .score{border-left:4px solid var(--accent);padding-left:20px}
+  .score b{font-family:var(--head);font-size:5rem;font-weight:800;line-height:.9;display:block}
+  .score .stars{font-size:1.3rem}
+  .score small{display:block;color:var(--muted);margin-top:6px;font-size:.85rem}
+  blockquote{font-family:var(--head);font-size:clamp(1.6rem,3vw,2.3rem);font-weight:700;line-height:1.12;text-transform:none;letter-spacing:0}
+  blockquote::before{content:"“";color:var(--accent);font-size:1.4em;line-height:0;vertical-align:-.25em;margin-right:4px}
+  .cite{margin:12px 0 28px;color:var(--muted);font-size:.9rem}
+  .themes{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line)}
+  .theme{display:flex;gap:12px;padding:16px 16px 16px 0;border-bottom:1px solid var(--line)}
+  .theme svg{flex:0 0 28px;height:28px;color:var(--accent)}
+  .theme b{display:block;font-size:.95rem}
+  .theme span{font-size:.85rem;color:var(--muted)}
+  @media(max-width:820px){.reviews-grid{grid-template-columns:1fr;gap:32px}.themes{grid-template-columns:1fr}}
+
+  /* faq */
+  .faq{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .faq-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:56px}
+  details{border-bottom:1px solid var(--line)}
+  details:first-of-type{border-top:2px solid var(--ink)}
+  summary{list-style:none;cursor:pointer;padding:18px 40px 18px 0;font-weight:600;position:relative}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"";position:absolute;right:8px;top:50%;width:10px;height:10px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+  details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+  details p{padding:0 40px 18px 0;color:#4a4e56}
+  @media(max-width:820px){.faq-grid{grid-template-columns:1fr;gap:24px}}
+
+  /* visit */
+  .visit-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:0;background:var(--ink);color:#fff;border-radius:6px;overflow:hidden}
+  .visit-info{padding:40px}
+  .visit-info h2{font-size:2.5rem;font-weight:800;margin:6px 0 22px}
+  .row{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid #2f343c}
+  .row svg{flex:0 0 20px;height:20px;color:var(--accent);margin-top:2px}
+  .row a{text-decoration:none}
+  .row a:hover{color:var(--accent-2)}
+  .hours{width:100%;border-collapse:collapse;font-size:.9rem}
+  .hours td{padding:3px 0;color:#b9bdc4}
+  .hours td:last-child{text-align:right}
+  .hours tr.today td{color:#fff;font-weight:600}
+  .status{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:20px;margin-left:8px;vertical-align:2px}
+  .status.open{background:#1f3b26;color:#7be495}.status.closed{background:#3b1f1f;color:#ff9a8a}
+  .map{min-height:380px;background:#22262d}
+  .map iframe{width:100%;height:100%;min-height:380px;border:0;filter:grayscale(.35) contrast(1.05)}
+  @media(max-width:820px){.visit-grid{grid-template-columns:1fr}.visit-info{padding:28px}}
+
+  footer{padding:32px 0;font-size:.82rem;color:var(--muted)}
+  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  /* mobile call bar */
+  .callbar{display:none}
+  @media(max-width:640px){
+    .callbar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;background:var(--accent);}
+    .callbar a{flex:1;text-align:center;color:#fff;text-decoration:none;font-weight:600;padding:14px}
+    .callbar a + a{border-left:1px solid rgba(255,255,255,.3)}
+    body{padding-bottom:50px}
+    .header-call{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="ribbon"><b>Concept preview</b> prepared by Kenton Global Group for Collision Crafters. Not yet the shop's official website.</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Collision Crafters home">
+      <svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="4" fill="#e8431c"/>
+        <path d="M26 12.5a9 9 0 1 0 0 15" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M30 16a5.5 5.5 0 1 0 0 8" fill="none" stroke="#121418" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      <span class="logo-text">Collision Crafters<small>Elsmere · Kentucky</small></span>
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">How it works</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-primary btn-sm header-call" href="tel:+18597279050">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      (859) 727-9050
+    </a>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero" style="padding:0">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Auto body &amp; collision repair</span>
+      <h1>Bent, dented, scratched? <em>We craft it back.</em></h1>
+      <p class="lead">A down-to-earth body shop on Ash Street in Elsmere with 35+ years of experience. Collision damage, dents and paint work done right, at a fair price, with help on your insurance claim.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="tel:+18597279050">Call for an estimate</a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&destination=513+Ash+St,+Elsmere,+KY+41018" target="_blank" rel="noopener">Get directions</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>4.9 <span class="stars" style="font-size:1rem">★</span></b><span>28 Google reviews</span></div>
+        <div class="stat"><b>35+</b><span>Years of experience</span></div>
+        <div class="stat"><b>M–F</b><span>8:00 am – 5:30 pm</span></div>
+      </div>
+    </div>
+
+    <!-- Signature animation: damaged panel gets sprayed back to showroom gloss -->
+    <div class="scene" id="scene" aria-label="Animation of a dented car being repainted to a glossy finish" role="img">
+      <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ff7a4d"/>
+            <stop offset=".45" stop-color="#e8431c"/>
+            <stop offset="1" stop-color="#8f2410"/>
+          </linearGradient>
+          <linearGradient id="dull" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#9a5a48"/>
+            <stop offset="1" stop-color="#5a3127"/>
+          </linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#55606e"/><stop offset="1" stop-color="#1c2129"/>
+          </linearGradient>
+          <linearGradient id="sheenG" x1="0" x2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+            <stop offset=".5" stop-color="#fff" stop-opacity=".9"/>
+            <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="floor" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+          </radialGradient>
+          <path id="body" d="M46 196 L44 166 Q46 146 74 140 L156 132 Q196 92 248 82 L364 80 Q414 82 458 126 L534 136 Q566 142 570 164 L572 196 Q572 204 562 204 L500 204 A42 42 0 0 0 418 204 L192 204 A42 42 0 0 0 110 204 L56 204 Q46 204 46 196 Z"/>
+          <clipPath id="bodyClip"><use href="#body"/></clipPath>
+          <clipPath id="paintClip"><rect id="paintRect" x="40" y="70" width="0" height="140"/></clipPath>
+        </defs>
+
+        <!-- shop floor -->
+        <rect x="0" y="236" width="600" height="2" fill="#2f343c"/>
+        <ellipse cx="306" cy="240" rx="270" ry="14" fill="url(#floor)"/>
+        <g stroke="#2a2e36" stroke-width="1">
+          <line x1="60" y1="252" x2="20" y2="300"/><line x1="200" y1="252" x2="185" y2="300"/>
+          <line x1="400" y1="252" x2="415" y2="300"/><line x1="540" y1="252" x2="580" y2="300"/>
+        </g>
+
+        <!-- damaged car (base layer) -->
+        <use href="#body" fill="url(#dull)"/>
+        <g clip-path="url(#bodyClip)">
+          <!-- primer patch + crumple -->
+          <path d="M262 132 L318 128 L346 150 L338 184 L300 196 L258 186 L248 156 Z" fill="#7d7f84"/>
+          <path d="M270 140 L300 158 L282 176 M300 158 L332 150 M300 158 L312 188 M258 160 L300 158" stroke="#4a4c50" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M270 140 L300 158 L282 176 M300 158 L332 150" stroke="#a4a6aa" stroke-width="1.2" fill="none" transform="translate(-1.5,-1.5)"/>
+          <!-- scratches -->
+          <g stroke="#d9c7bf" stroke-width="1.4" stroke-linecap="round" opacity=".8">
+            <line x1="380" y1="150" x2="452" y2="160"/><line x1="388" y1="158" x2="446" y2="167"/><line x1="396" y1="166" x2="430" y2="171"/>
+            <line x1="90" y1="168" x2="140" y2="164"/>
+          </g>
+          <line x1="236" y1="138" x2="236" y2="204" stroke="#3d2019" stroke-width="2"/>
+          <line x1="368" y1="132" x2="368" y2="204" stroke="#3d2019" stroke-width="2"/>
+        </g>
+
+        <!-- repaired layer, revealed by the spray pass -->
+        <g clip-path="url(#paintClip)">
+          <use href="#body" fill="url(#paint)"/>
+          <g clip-path="url(#bodyClip)">
+            <path d="M60 152 Q300 138 560 150" stroke="#ffd2c0" stroke-width="3" fill="none" opacity=".55"/>
+            <path d="M56 180 L566 182" stroke="#7a1d0c" stroke-width="2" opacity=".6"/>
+            <line x1="236" y1="138" x2="236" y2="204" stroke="#7a1d0c" stroke-width="2"/>
+            <line x1="368" y1="132" x2="368" y2="204" stroke="#7a1d0c" stroke-width="2"/>
+            <rect x="300" y="160" width="22" height="4" rx="2" fill="#2b0c05" opacity=".7"/>
+            <rect x="420" y="156" width="22" height="4" rx="2" fill="#2b0c05" opacity=".7"/>
+          </g>
+          <g clip-path="url(#bodyClip)"><rect id="sheen" x="40" y="60" width="70" height="160" fill="url(#sheenG)" opacity="0"/></g>
+        </g>
+
+        <!-- glass, lights, wheels (always clean) -->
+        <path d="M206 132 Q228 100 258 94 L300 93 L300 132 Z" fill="url(#glass)"/>
+        <path d="M312 132 L312 93 L362 93 Q392 98 420 132 Z" fill="url(#glass)"/>
+        <path d="M546 152 L568 156 L568 166 L548 166 Z" fill="#ffd9a0"/>
+        <path d="M46 160 L60 158 L60 170 L46 172 Z" fill="#b3261e"/>
+        <g>
+          <circle cx="151" cy="206" r="34" fill="#15171b"/><circle cx="151" cy="206" r="20" fill="#9aa1ab"/><circle cx="151" cy="206" r="7" fill="#3a3f48"/>
+          <circle cx="459" cy="206" r="34" fill="#15171b"/><circle cx="459" cy="206" r="20" fill="#9aa1ab"/><circle cx="459" cy="206" r="7" fill="#3a3f48"/>
+        </g>
+
+        <!-- spray gun + mist -->
+        <g id="gun">
+          <g transform="translate(60,40)">
+            <g class="mist" fill="#ff8a63">
+              <circle cx="8" cy="64" r="5" style="--d:0s;--x:-6px;--y:46px"/>
+              <circle cx="12" cy="66" r="4" style="--d:.12s;--x:10px;--y:60px"/>
+              <circle cx="4" cy="62" r="6" style="--d:.24s;--x:-14px;--y:70px"/>
+              <circle cx="10" cy="64" r="3.5" style="--d:.36s;--x:4px;--y:84px"/>
+              <circle cx="6" cy="66" r="4.5" style="--d:.06s;--x:16px;--y:40px"/>
+              <circle cx="9" cy="63" r="3" style="--d:.3s;--x:-2px;--y:96px"/>
+            </g>
+            <rect x="-4" y="10" width="30" height="16" rx="4" fill="#c9ced6"/>
+            <rect x="4" y="26" width="10" height="34" rx="2" fill="#8b929c"/>
+            <path d="M8 58 L10 66 L6 66 Z" fill="#c9ced6"/>
+            <rect x="0" y="-14" width="20" height="24" rx="4" fill="#e9ecf0"/>
+            <path d="M26 14 L50 20 L50 30 L26 26 Z" fill="#5b616b"/>
+          </g>
+        </g>
+
+        <!-- done badge -->
+        <g class="done-badge">
+          <circle cx="532" cy="70" r="30" fill="#121418" stroke="#e8431c" stroke-width="3"/>
+          <path d="M518 70 L528 80 L547 60" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </svg>
+      <div class="scene-caption">
+        <span class="phase" id="phase">Damage in</span>
+        <button type="button" id="replay">↻ Replay</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">What we fix</span><h2>Body work, start to finish</h2></div>
+      <p>Auto body and collision damage is all we do. Big hit or small scuff, you get the same attention.</p>
+    </div>
+
+    <div class="tabs">
+      <div class="tablist" role="tablist" aria-label="Services">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1">Collision repair <span class="n">01</span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2" tabindex="-1">Dents &amp; body <span class="n">02</span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3" tabindex="-1">Paint &amp; touch-up <span class="n">03</span></button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p4" id="t4" tabindex="-1">Insurance claims <span class="n">04</span></button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1">
+        <div>
+          <h3>Collision repair</h3>
+          <p>After an accident, we assess the damage, explain what it needs in plain English and put the vehicle back the way it should be.</p>
+          <ul class="checks"><li>Front, rear and side impacts</li><li>Bumper &amp; panel repair or replacement</li><li>Doors, fenders and quarter panels</li><li>Lights, trim and mirrors</li></ul>
+        </div>
+        <svg viewBox="0 0 200 160" aria-hidden="true"><rect width="200" height="160" rx="6" fill="#121418"/><path d="M30 110 L32 90 Q34 80 50 78 L80 74 Q100 50 126 46 L150 46 Q166 50 176 76 L178 110 Z" fill="#e8431c"/><path d="M150 46 L176 76 L178 110 L160 110 L156 80 Z" fill="#7d7f84"/><path d="M162 82 L170 94 L160 102" stroke="#121418" stroke-width="2.5" fill="none"/><circle cx="66" cy="112" r="14" fill="#2a2e36"/><circle cx="148" cy="112" r="14" fill="#2a2e36"/><path d="M182 60 l8 -8 M184 72 l12 -2 M180 50 l2 -10" stroke="#ffb21e" stroke-width="3" stroke-linecap="round"/></svg>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+        <div>
+          <h3>Dents &amp; body work</h3>
+          <p>Door dings, hail-style dimples, creased panels and parking lot damage, smoothed out so you can't tell where it was.</p>
+          <ul class="checks"><li>Door dings &amp; creases</li><li>Bumper scuffs &amp; cracks</li><li>Panel straightening</li><li>Rust &amp; rocker spots</li></ul>
+        </div>
+        <svg viewBox="0 0 200 160" aria-hidden="true"><rect width="200" height="160" rx="6" fill="#121418"/><rect x="24" y="40" width="152" height="80" rx="6" fill="#e8431c"/><ellipse cx="100" cy="80" rx="30" ry="18" fill="#8f2410"/><ellipse cx="100" cy="80" rx="18" ry="9" fill="#5e1708"/><path d="M60 80 h-24 M140 80 h24" stroke="#fff" stroke-width="3" stroke-dasharray="4 5"/><path d="M36 74 l-8 6 8 6 M164 74 l8 6 -8 6" stroke="#fff" stroke-width="3" fill="none"/></svg>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+        <div>
+          <h3>Paint &amp; touch-up</h3>
+          <p>Scratches, chips and faded spots refinished and blended to match, from a single panel to a cosmetic refresh.</p>
+          <ul class="checks"><li>Scratch &amp; chip repair</li><li>Color matching &amp; blending</li><li>Single-panel refinishing</li><li>Cosmetic touch-ups</li></ul>
+        </div>
+        <svg viewBox="0 0 200 160" aria-hidden="true"><rect width="200" height="160" rx="6" fill="#121418"/><rect x="20" y="96" width="160" height="40" rx="4" fill="#5a3127"/><rect x="20" y="96" width="98" height="40" rx="4" fill="#e8431c"/><rect x="104" y="30" width="34" height="18" rx="4" fill="#c9ced6"/><rect x="112" y="48" width="10" height="26" fill="#8b929c"/><path d="M116 74 L104 96 L132 96 Z" fill="#ff8a63" opacity=".5"/></svg>
+      </div>
+
+      <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+        <div>
+          <h3>Insurance claims</h3>
+          <p>Customers tell us the best part is not having to fight their insurer alone. We work directly with your insurance company so the repair keeps moving.</p>
+          <ul class="checks"><li>Estimates for your claim</li><li>Direct contact with your adjuster</li><li>Supplements if hidden damage turns up</li><li>Out-of-pocket quotes too</li></ul>
+        </div>
+        <svg viewBox="0 0 200 160" aria-hidden="true"><rect width="200" height="160" rx="6" fill="#121418"/><rect x="50" y="24" width="100" height="116" rx="4" fill="#f6f4f0"/><rect x="64" y="42" width="56" height="6" rx="3" fill="#121418"/><rect x="64" y="58" width="72" height="4" rx="2" fill="#b5b8be"/><rect x="64" y="70" width="64" height="4" rx="2" fill="#b5b8be"/><rect x="64" y="82" width="70" height="4" rx="2" fill="#b5b8be"/><circle cx="124" cy="114" r="16" fill="#e8431c"/><path d="M116 114 l6 6 11 -12" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow">How it works</span><h2>From dent to done in four steps</h2></div>
+      <p>No runaround. You'll know what's being fixed, what it costs and when it'll be ready.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="dot">1</div><h3>Call or stop by</h3><p>Ring the shop or pull in on Ash Street, weekdays 8 to 5:30.</p></div>
+      <div class="step"><div class="dot">2</div><h3>Get an estimate</h3><p>We look the damage over and give you an honest, straightforward quote.</p></div>
+      <div class="step"><div class="dot">3</div><h3>We handle the repair</h3><p>We coordinate with your insurer and get to work on body and paint.</p></div>
+      <div class="step"><div class="dot">4</div><h3>Drive it home</h3><p>Pick it up looking like it should. Bring it back if anything's not right.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="wrap reviews-grid">
+    <div class="score">
+      <span class="eyebrow">Google reviews</span>
+      <b>4.9</b>
+      <span class="stars">★★★★★</span>
+      <small>From 28 reviews</small>
+      <a class="btn btn-primary btn-sm" style="margin-top:20px" href="https://www.google.com/maps/search/?api=1&query=Collision+Crafters+513+Ash+St+Elsmere+KY" target="_blank" rel="noopener">Read them on Google</a>
+    </div>
+    <div>
+      <blockquote>The best experience I've had with an Auto Body Shop ever!</blockquote>
+      <p class="cite">— Christina V., Google review</p>
+      <div class="themes">
+        <div class="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Fast turnaround</b><span>Reviewers point to speed and efficiency, including a same-day mirror replacement.</span></div></div>
+        <div class="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><div><b>Fair pricing</b><span>One customer's quote came in well under a dealer's estimate for the same work.</span></div></div>
+        <div class="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg><div><b>Honest &amp; skilled</b><span>Customers mention the craftsmanship and straightforward business practices.</span></div></div>
+        <div class="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10c0-3 2-5 4-5l1 3h6l1-3c2 0 4 2 4 5v4a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><circle cx="9.5" cy="13" r=".8" fill="currentColor"/><circle cx="14.5" cy="13" r=".8" fill="currentColor"/></svg><div><b>Friendly crew (and a shop dog)</b><span>Norb and the team get called down-to-earth and helpful.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="wrap faq-grid">
+    <div class="sec-head" style="display:block">
+      <span class="eyebrow">Good to know</span>
+      <h2>Common questions</h2>
+      <p style="margin-top:12px">Don't see yours? Give us a call. A real person picks up.</p>
+    </div>
+    <div>
+      <details open><summary>Do you work with my insurance company?</summary><p>Yes. We work directly with your insurance company on collision claims, so you aren't stuck in the middle.</p></details>
+      <details><summary>Can I get a quote without going through insurance?</summary><p>Absolutely. Plenty of customers pay out of pocket for smaller jobs like scratches, touch-ups or a mirror. Call or stop by for a quote.</p></details>
+      <details><summary>Do you do mechanical repairs?</summary><p>Our focus is auto body and collision damage. For engine, brake or electrical work we're happy to point you to a trusted shop nearby.</p></details>
+      <details><summary>What are your hours?</summary><p>Monday through Friday, 8:00 am to 5:30 pm. Closed Saturday and Sunday.</p></details>
+      <details><summary>Where exactly are you?</summary><p>513 Ash Street in Elsmere, just off Dixie Highway in the Erlanger/Elsmere area of Northern Kentucky.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit">
+  <div class="wrap">
+    <div class="visit-grid">
+      <div class="visit-info">
+        <span class="eyebrow">Visit the shop</span>
+        <h2>Stop by Ash Street</h2>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=513+Ash+St,+Elsmere,+KY+41018" target="_blank" rel="noopener">513 Ash St<br>Elsmere, KY 41018</a></div>
+        <div class="row"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+          <a href="tel:+18597279050">(859) 727-9050</a></div>
+        <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <div style="flex:1">
+            <div style="margin-bottom:6px">Hours <span class="status" id="status"></span></div>
+            <table class="hours" id="hours">
+              <tr data-d="1"><td>Monday</td><td>8:00 am – 5:30 pm</td></tr>
+              <tr data-d="2"><td>Tuesday</td><td>8:00 am – 5:30 pm</td></tr>
+              <tr data-d="3"><td>Wednesday</td><td>8:00 am – 5:30 pm</td></tr>
+              <tr data-d="4"><td>Thursday</td><td>8:00 am – 5:30 pm</td></tr>
+              <tr data-d="5"><td>Friday</td><td>8:00 am – 5:30 pm</td></tr>
+              <tr data-d="6"><td>Saturday</td><td>Closed</td></tr>
+              <tr data-d="0"><td>Sunday</td><td>Closed</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="hero-ctas" style="margin-top:24px"><a class="btn btn-primary" href="tel:+18597279050">Call for an estimate</a></div>
+      </div>
+      <div class="map">
+        <iframe title="Map to Collision Crafters, 513 Ash St, Elsmere KY" loading="lazy" src="https://www.google.com/maps?q=513+Ash+St,+Elsmere,+KY+41018&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© Collision Crafters, Inc. · 513 Ash St, Elsmere, KY 41018 · Auto body &amp; collision repair</span>
+    <span>Concept preview by Kenton Global Group</span>
+  </div>
+</footer>
+
+<div class="callbar"><a href="tel:+18597279050">Call now</a><a href="https://www.google.com/maps/dir/?api=1&destination=513+Ash+St,+Elsmere,+KY+41018" target="_blank" rel="noopener">Directions</a></div>
+
+<script>
+  // --- Signature animation: spray-booth repair ---
+  const scene = document.getElementById('scene');
+  const phase = document.getElementById('phase');
+  const paintRect = document.getElementById('paintRect');
+  const gun = document.getElementById('gun');
+  const sheen = document.getElementById('sheen');
+  const ease = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
+  const clamp = t => Math.max(0, Math.min(1, t));
+  let raf = null;
+  // Timeline (ms): hold damage 0–900 · spray 900–3700 · gun away 3700–4200 · sheen 3900–5000 · done 4800
+  function frame(start){
+    return now => {
+      const t = now - start;
+      const p = ease(clamp((t - 900) / 2800));
+      paintRect.setAttribute('width', (540 * p).toFixed(1));
+      gun.setAttribute('transform', `translate(${(470 * p).toFixed(1)},0)`);
+      gun.style.opacity = 1 - clamp((t - 3700) / 500);
+      scene.classList.toggle('spraying', t > 900 && t < 3700);
+      const s = clamp((t - 3900) / 1100);
+      sheen.setAttribute('transform', `translate(${-260 + 900 * ease(s)},0) skewX(-20)`);
+      sheen.setAttribute('opacity', s > 0 && s < 1 ? (s < .2 ? s / .2 : 1 - (s - .2) / .8) * .8 : 0);
+      phase.textContent = t < 900 ? 'Damage in' : t < 3700 ? 'Prep & spray' : t < 4800 ? 'Polish' : 'Showroom ready';
+      scene.classList.toggle('done', t >= 4800);
+      if (t < 5200) raf = requestAnimationFrame(frame(start));
+    };
+  }
+  function play(){ cancelAnimationFrame(raf); raf = requestAnimationFrame(now => frame(now)(now)); }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    paintRect.setAttribute('width', 540); gun.style.display = 'none'; scene.classList.add('done'); phase.textContent = 'Showroom ready';
+  }
+  else {
+    const io = new IntersectionObserver(e => { if (e[0].isIntersecting){ play(); io.disconnect(); } }, {threshold:.4});
+    io.observe(scene);
+  }
+  document.getElementById('replay').addEventListener('click', play);
+
+  // --- Service tabs (keyboard accessible) ---
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  function select(tab){
+    tabs.forEach(t => { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on; });
+  }
+  tabs.forEach((t,i) => {
+    t.addEventListener('click', () => select(t));
+    t.addEventListener('keydown', e => {
+      const dir = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : (e.key === 'ArrowUp' || e.key === 'ArrowLeft') ? -1 : 0;
+      if (!dir) return; e.preventDefault();
+      const next = tabs[(i + dir + tabs.length) % tabs.length]; select(next); next.focus();
+    });
+  });
+
+  // --- Hours: highlight today + open/closed (shop time, Eastern) ---
+  try {
+    const parts = new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
+    const get = k => parts.find(p => p.type === k).value;
+    const day = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(get('weekday'));
+    const mins = (parseInt(get('hour'),10) % 24) * 60 + parseInt(get('minute'),10);
+    const row = document.querySelector(`#hours tr[data-d="${day}"]`); if (row) row.classList.add('today');
+    const open = day >= 1 && day <= 5 && mins >= 480 && mins < 1050;
+    const s = document.getElementById('status'); s.textContent = open ? 'Open now' : 'Closed now'; s.className = 'status ' + (open ? 'open' : 'closed');
+  } catch(e) {}
+</script>
+</body>
+</html>
