@@ -7,6 +7,7 @@
 <title>Collision Crafters | Auto Body & Collision Repair · Elsmere, KY</title>
 <meta name="description" content="Collision Crafters: auto body and collision repair at 513 Ash St, Elsmere, KY. 35+ years of experience. Open Monday to Friday, 8:00 am to 5:30 pm.">
 <meta name="theme-color" content="#f4f3f0">
+<link rel="icon" href="logo.png">
 <link rel="preload" as="image" href="hero.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,6 +22,9 @@
   --ink:#15171a;
   --ink-2:#2b2e33;
   --muted:#6b6e74;
+  --red:#93343e;      /* pulled from the logo */
+  --red-dk:#76262f;
+  --red-wash:#f6e9ea;
   --tape:#f2c418;      /* masking-tape yellow, pulled from the photo */
   --tape-dk:#c99f00;
   --kraft:#c9b08a;     /* masking-paper tan */
@@ -61,37 +65,40 @@ a{color:inherit}
 .btn svg{width:18px;height:18px;flex:none}
 .btn-dark{background:var(--ink);color:#fff}
 .btn-dark:hover{background:#000;transform:translateY(-1px)}
+.btn-red{background:var(--red);color:#fff}
+.btn-red:hover{background:var(--red-dk);transform:translateY(-1px)}
 .btn-line{border-color:var(--gray-2);color:var(--ink);background:rgba(255,255,255,.6)}
 .btn-line:hover{border-color:var(--ink)}
 
 /* ============ Header ============ */
 header{position:sticky;top:0;z-index:40;background:rgba(244,243,240,.86);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
 header.scrolled{border-bottom-color:var(--gray-1)}
+header::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--red)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:60px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-.logo svg{width:30px;height:30px}
-.logo-word{font-family:var(--head);font-stretch:125%;font-weight:800;font-size:1rem;letter-spacing:.02em;text-transform:uppercase;line-height:.95}
-.logo-word small{display:block;font-stretch:100%;font-weight:600;font-size:.58rem;letter-spacing:.3em;color:var(--muted)}
+.logo{display:flex;align-items:center;text-decoration:none}
+.logo img{height:40px;width:auto}
 .nav-links{display:none}
-.nav-call{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff}
+.nav-call{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;transition:background .2s}
+.nav-call:hover{background:var(--red-dk)}
 .nav-call svg{width:18px;height:18px}
 .nav-call-label{display:none}
 
 /* ============ Hero ============ */
-.hero{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(100svh - 60px);min-height:calc(100vh - 60px);overflow:hidden}
-@supports (height:100svh){.hero{min-height:calc(100svh - 60px)}}
+.hero{position:relative;display:flex;flex-direction:column;overflow:hidden}
 .hero-media{position:absolute;inset:0;overflow:hidden;background:var(--bg)}
 .hero-media img{position:absolute;top:0;left:-50%;width:200%;max-width:none;height:auto;object-fit:cover;object-position:50% 34%;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 100%);mask-image:linear-gradient(180deg,#000 60%,transparent 100%);transform:scale(1.06);transition:transform 2.4s var(--ease)}
 .loaded .hero-media img{transform:scale(1)}
 /* blend the booth photo into the page */
-.hero-media::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(244,243,240,.3) 0%,rgba(244,243,240,0) 10%,rgba(244,243,240,0) 30%,rgba(244,243,240,.72) 46%,rgba(244,243,240,.93) 60%,var(--bg) 100%)}
+.hero-media::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(244,243,240,.3) 0%,rgba(244,243,240,0) 12%)}
 .hero-media::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,var(--bg) 0%,rgba(244,243,240,0) 9%,rgba(244,243,240,0) 91%,var(--bg) 100%);opacity:.7}
 /* booth-light glint across the gloss */
 .glint{position:absolute;z-index:3;top:-20%;bottom:-20%;width:22%;left:-30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);pointer-events:none;opacity:0}
 .loaded .glint{animation:glint 1.6s var(--ease) 1.9s forwards}
 @keyframes glint{0%{left:-30%;opacity:0}15%{opacity:1}100%{left:120%;opacity:0}}
 
-.hero-copy{position:relative;z-index:5;padding-top:38vh;padding-bottom:28px}
+.hero-copy{position:relative;z-index:5;padding-top:50vw;padding-bottom:28px}
+/* soft wash behind the copy so it reads over the hood */
+.hero-copy::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:calc(50vw - 72px);bottom:0;background:linear-gradient(180deg,rgba(244,243,240,0) 0,rgba(244,243,240,.86) 72px,rgba(244,243,240,.94) 160px,var(--bg) 100%)}
 .hero h1{font-size:clamp(2.35rem,10.5vw,4.4rem)}
 .hero h1 .line{display:block}
 /* Signature animation: masking tape peels off to reveal the finished line */
@@ -110,7 +117,8 @@ header.scrolled{border-bottom-color:var(--gray-1)}
 .js.loaded .peel.p2{animation-delay:1.3s}
 .js.loaded .peel.p2::after{animation-delay:.9s}
 .no-js .peel::after{display:none}
-@keyframes ink{to{color:var(--ink)}}
+.peel{color:var(--red)}
+@keyframes ink{to{color:var(--red)}}
 @keyframes peel{
   0%{transform:none;opacity:1}
   28%{transform:rotate(-2deg) translateY(-4px) skewX(-4deg) scaleX(1)}
@@ -142,18 +150,19 @@ section{padding:64px 0}
 .tablist{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad) * -1);padding:0 var(--pad) 4px;scroll-snap-type:x mandatory}
 .tablist::-webkit-scrollbar{display:none}
 .tab{flex:none;scroll-snap-align:start;appearance:none;border:1.5px solid var(--gray-2);background:transparent;color:var(--ink-2);font:600 .92rem var(--body);padding:11px 16px;border-radius:999px;cursor:pointer;transition:background .2s,border-color .2s,color .2s;min-height:44px}
-.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab[aria-selected="true"]{background:var(--red);border-color:var(--red);color:#fff}
 .tab .n{display:none}
 .panel{padding-top:26px}
 .panel[hidden]{display:none}
 .panel-top{display:flex;align-items:center;gap:14px;margin-bottom:12px}
-.panel-icon{width:48px;height:48px;flex:none;border-radius:50%;background:var(--surface);border:1px solid var(--gray-1);display:grid;place-items:center}
+.panel-icon{width:48px;height:48px;flex:none;border-radius:50%;background:var(--red-wash);display:grid;place-items:center}
+.panel-icon svg{stroke:var(--red)}
 .panel-icon svg{width:24px;height:24px}
 .panel h3{font-size:1.6rem}
 .panel p{color:var(--ink-2)}
 .checks{list-style:none;margin-top:16px;border-top:1px solid var(--gray-2)}
 .checks li{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--gray-2);font-weight:500}
-.checks li::before{content:"";width:10px;height:10px;flex:none;background:var(--tape);transform:rotate(45deg)}
+.checks li::before{content:"";width:10px;height:10px;flex:none;background:var(--red);transform:rotate(45deg)}
 
 /* Process */
 .process{background:var(--surface)}
@@ -161,21 +170,22 @@ section{padding:64px 0}
 .steps::before{content:"";position:absolute;left:19px;top:10px;bottom:10px;width:2px;background:repeating-linear-gradient(180deg,var(--gray-2) 0 8px,transparent 8px 14px)}
 .step{position:relative;display:grid;grid-template-columns:40px 1fr;gap:16px;padding-bottom:26px}
 .step:last-child{padding-bottom:0}
-.dot{width:40px;height:40px;border-radius:50%;background:var(--bg);border:2px solid var(--ink);display:grid;place-items:center;font-family:var(--head);font-weight:800;position:relative;z-index:1}
-.step:last-child .dot{background:var(--tape);border-color:var(--tape)}
+.dot{width:40px;height:40px;border-radius:50%;background:var(--bg);border:2px solid var(--red);color:var(--red);display:grid;place-items:center;font-family:var(--head);font-weight:800;position:relative;z-index:1}
+.step:last-child .dot{background:var(--red);border-color:var(--red);color:#fff}
 .step h3{font-size:1.15rem;margin:8px 0 4px}
 .step p{color:var(--muted);font-size:.95rem}
 
 /* Reviews */
 .score{display:flex;align-items:flex-end;gap:16px}
-.score b{font-family:var(--head);font-stretch:125%;font-weight:800;font-size:5rem;line-height:.82}
+.score b{color:var(--red);font-family:var(--head);font-stretch:125%;font-weight:800;font-size:5rem;line-height:.82}
 .score .stars{color:var(--tape-dk);font-size:1.15rem;letter-spacing:2px}
 .score small{display:block;color:var(--muted);font-size:.85rem}
-blockquote{margin-top:30px;font-family:var(--head);font-stretch:100%;font-weight:700;font-size:clamp(1.5rem,6vw,2.3rem);line-height:1.12;letter-spacing:-.01em;position:relative;padding-left:18px;border-left:4px solid var(--tape)}
+blockquote{margin-top:30px;font-family:var(--head);font-stretch:100%;font-weight:700;font-size:clamp(1.5rem,6vw,2.3rem);line-height:1.12;letter-spacing:-.01em;position:relative;padding-left:18px;border-left:4px solid var(--red)}
 .cite{margin-top:10px;color:var(--muted);font-size:.9rem}
 .themes{list-style:none;margin-top:28px;border-top:1px solid var(--gray-2)}
 .themes li{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--gray-2)}
-.themes svg{width:24px;height:24px;margin-top:2px}
+.themes svg{width:24px;height:24px;margin-top:2px;stroke:var(--red)}
+.themes svg circle[fill]{fill:var(--red)}
 .themes b{display:block}
 .themes span{color:var(--muted);font-size:.92rem}
 .reviews-cta{margin-top:24px}
@@ -197,12 +207,13 @@ details p{padding:0 44px 20px 0;color:var(--ink-2)}
 .visit-info{padding:26px var(--pad)}
 .row{display:grid;grid-template-columns:22px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--gray-1)}
 .row:last-of-type{border-bottom:0}
-.row svg{width:20px;height:20px;margin-top:2px}
+.row svg{width:20px;height:20px;margin-top:2px;stroke:var(--red)}
+.row svg[fill="#15171a"]{fill:var(--red);stroke:none}
 .row a{text-decoration:none;font-weight:600}
 .hours{width:100%;border-collapse:collapse;font-size:.93rem;margin-top:6px}
 .hours td{padding:4px 0;color:var(--muted)}
 .hours td:last-child{text-align:right}
-.hours tr.today td{color:var(--ink);font-weight:600}
+.hours tr.today td{color:var(--red);font-weight:600}
 .status{display:inline-block;margin-left:8px;font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;vertical-align:1px}
 .status.open{background:#e3f4e6;color:#1f7a34}.status.closed{background:var(--gray-1);color:var(--muted)}
 .map{height:300px;background:var(--gray-1)}
@@ -211,7 +222,8 @@ details p{padding:0 44px 20px 0;color:var(--ink-2)}
 /* Footer */
 footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;color:var(--muted)}
 .foot{display:flex;flex-direction:column;gap:8px}
-.foot .preview{font-weight:600;color:var(--ink-2)}
+.foot-logo{height:44px;width:auto;margin-bottom:8px}
+.foot .preview{font-weight:600;color:var(--red)}
 
 /* Mobile action bar */
 .actionbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(244,243,240,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--gray-1);transform:translateY(110%);transition:transform .35s var(--ease)}
@@ -221,7 +233,8 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
 /* ============ Tablet ============ */
 @media (min-width:640px){
   :root{--pad:32px}
-  .hero-copy{padding-top:42vh}
+  .hero-copy{padding-top:44vw}
+  .hero-copy::before{top:calc(44vw - 90px)}
   .hero-ctas{display:flex}
   .proof{max-width:560px}
   .checks{columns:2;column-gap:32px;border-top:0}
@@ -230,7 +243,8 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
   .visit-card{display:grid;grid-template-columns:1fr 1fr}
   .map{height:auto;min-height:420px}
   .visit-info{padding:36px}
-  .foot{flex-direction:row;justify-content:space-between}
+  .foot{flex-direction:row;justify-content:space-between;align-items:center}
+  .foot-logo{margin-bottom:0}
 }
 
 /* ============ Desktop ============ */
@@ -238,16 +252,16 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
   body{padding-bottom:0}
   .actionbar{display:none}
   .nav{height:72px}
-  .logo svg{width:34px;height:34px}
-  .logo-word{font-size:1.15rem}
+  .logo img{height:50px}
   .nav-links{display:flex;gap:34px;list-style:none}
   .nav-links a{text-decoration:none;font-weight:500;font-size:.95rem;color:var(--ink-2);position:relative}
-  .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--tape);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+  .nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
   .nav-links a:hover::after{transform:scaleX(1)}
   .nav-call{width:auto;height:auto;border-radius:999px;padding:12px 20px;display:inline-flex;gap:10px;align-items:center;text-decoration:none;font-weight:600}
   .nav-call-label{display:inline}
 
   .hero{min-height:min(calc(100vh - 72px),820px);justify-content:center}
+  .hero-copy::before{display:none}
   .hero-media img{position:absolute;top:0;left:13%;width:100%;height:100%;object-position:50% 42%;-webkit-mask-image:none;mask-image:none}
   .hero-media::before{background:linear-gradient(180deg,rgba(244,243,240,.35) 0%,rgba(244,243,240,0) 12%,rgba(244,243,240,0) 78%,var(--bg) 100%)}
   .hero-media::after{background:linear-gradient(90deg,var(--bg) 0%,rgba(244,243,240,.96) 26%,rgba(244,243,240,.78) 40%,rgba(244,243,240,0) 58%);opacity:1}
@@ -267,7 +281,7 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
   .tab{border:0;border-bottom:1px solid var(--gray-2);border-radius:0;text-align:left;padding:20px 0;display:flex;justify-content:space-between;font-family:var(--head);font-stretch:112%;font-weight:700;font-size:1.05rem;text-transform:uppercase;color:var(--muted);transition:color .2s,padding .25s var(--ease)}
   .tab .n{display:inline;font-size:.75rem;color:var(--gray-2)}
   .tab:hover{color:var(--ink)}
-  .tab[aria-selected="true"]{background:transparent;color:var(--ink);padding-left:14px;box-shadow:inset 4px 0 0 var(--tape)}
+  .tab[aria-selected="true"]{background:transparent;color:var(--red);padding-left:14px;box-shadow:inset 4px 0 0 var(--red)}
   .panel{padding-top:24px}
 
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
@@ -280,7 +294,7 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important;transition:none !important}
-  .js .peel{color:var(--ink)} .peel::after{display:none} .peel-line{transform:scaleX(1)}
+  .js .peel{color:var(--red)} .peel::after{display:none} .peel-line{transform:scaleX(1)}
   .hero-media img{transform:none}
   .js .reveal .tape{opacity:1;transform:rotate(-1.5deg)}
 }
@@ -292,12 +306,7 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
 <header id="hdr">
   <div class="wrap nav">
     <a class="logo" href="#top" aria-label="Collision Crafters, home">
-      <svg viewBox="0 0 40 40" aria-hidden="true">
-        <rect x="1" y="1" width="38" height="38" rx="9" fill="#15171a"/>
-        <path d="M26.5 13a9 9 0 1 0 0 14" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
-        <rect x="23" y="18.2" width="12" height="3.6" rx=".6" fill="#f2c418" transform="rotate(-8 29 20)"/>
-      </svg>
-      <span class="logo-word">Collision Crafters<small>Elsmere · KY</small></span>
+      <img src="logo.png" alt="Collision Crafters" width="729" height="200">
     </a>
     <ul class="nav-links">
       <li><a href="#services">Services</a></li>
@@ -331,7 +340,7 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
         <p class="lead">A down-to-earth body shop on Ash Street with 35+ years of experience. Collision damage, dents and paint done right, at a fair price, with help on your insurance claim.</p>
         <div>
         <div class="hero-ctas">
-          <a class="btn btn-dark" href="tel:+18597279050">
+          <a class="btn btn-red" href="tel:+18597279050">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
             Call the shop</a>
           <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&destination=513+Ash+St,+Elsmere,+KY+41018" target="_blank" rel="noopener">Directions</a>
@@ -499,13 +508,14 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
 
 <footer>
   <div class="wrap foot">
+    <img class="foot-logo" src="logo.png" alt="Collision Crafters" width="729" height="200" loading="lazy">
     <span>© Collision Crafters, Inc. · 513 Ash St, Elsmere, KY 41018</span>
     <span class="preview">Concept preview by Kenton Global Group</span>
   </div>
 </footer>
 
 <nav class="actionbar" id="actionbar" aria-label="Quick actions">
-  <a class="btn btn-dark" href="tel:+18597279050">Call now</a>
+  <a class="btn btn-red" href="tel:+18597279050">Call now</a>
   <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&destination=513+Ash+St,+Elsmere,+KY+41018" target="_blank" rel="noopener">Directions</a>
 </nav>
 
