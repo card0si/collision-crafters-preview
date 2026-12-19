@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Collision Crafters | Auto Body & Collision Repair · Elsmere, KY</title>
-<meta name="description" content="Collision Crafters: Family-owned auto body and collision repair at 513 Ash St, Elsmere, KY, for more than 45 years. Open Monday to Thursday, 8:00 am to 5:00 pm. Fridays occasionally, call first.">
+<meta name="description" content="Collision Crafters: Family-owned auto body and collision repair at 513 Ash St, Elsmere, KY, for more than 45 years. Chief EZ Liner frame repair, paint mixed in-house to match, a heated downdraft paint booth and a PPG lifetime paint guarantee. Open Monday to Thursday, 8:00 am to 5:00 pm. Fridays occasionally, call first.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Collision Crafters | Auto Body &amp; Collision Repair · Elsmere, KY">
-<meta property="og:description" content="Collision Crafters: Family-owned auto body and collision repair at 513 Ash St, Elsmere, KY, for more than 45 years. Open Monday to Thursday, 8:00 am to 5:00 pm. Fridays occasionally, call first.">
+<meta property="og:description" content="Collision Crafters: Family-owned auto body and collision repair at 513 Ash St, Elsmere, KY, for more than 45 years. Chief EZ Liner frame repair, paint mixed in-house to match, a heated downdraft paint booth and a PPG lifetime paint guarantee. Open Monday to Thursday, 8:00 am to 5:00 pm. Fridays occasionally, call first.">
 <meta property="og:url" content="https://collision-crafters.com/">
 <meta property="og:image" content="https://collision-crafters.com/og-home.png">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <link rel="icon" href="logo.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AutoBodyShop","name":"Collision Crafters",
- "description":"Family-owned auto body and collision repair in Elsmere, KY for more than 45 years.",
+ "description":"Family-owned auto body and collision repair in Elsmere, KY for more than 45 years: Chief EZ Liner frame repair, paint mixed in-house to match, a heated Blowtherm downdraft paint booth and the PPG Lifetime Limited Paint Performance Guarantee.",
  "url":"https://collision-crafters.com/",
  "image":"https://collision-crafters.com/og-home.png",
  "logo":"https://collision-crafters.com/logo.png",
@@ -161,6 +161,7 @@ header::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;back
 
 /* ============ Sections ============ */
 section{padding:64px 0}
+section[id]{scroll-margin-top:60px}
 .sec-head{margin-bottom:28px}
 .sec-head h2{font-size:clamp(2rem,8vw,3.2rem);margin-top:14px}
 .sec-head p{margin-top:12px;max-width:34rem}
@@ -183,6 +184,37 @@ section{padding:64px 0}
 .checks{list-style:none;margin-top:16px;border-top:1px solid var(--gray-2)}
 .checks li{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--gray-2);font-weight:500}
 .checks li::before{content:"";width:10px;height:10px;flex:none;background:var(--red);transform:rotate(45deg)}
+
+/* Paint shop (the one dark band) */
+.paint{background:var(--ink);color:#fff}
+.paint .sec-head h2{color:#fff}
+.paint .sub{color:#a9adb5}
+.temps{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:14px;margin:8px 0 10px}
+.temp b{display:block;font-family:var(--head);font-stretch:125%;font-weight:800;font-size:clamp(2.6rem,13vw,4.4rem);line-height:.85}
+.temp b sup{font-size:.42em;vertical-align:.95em;margin-left:2px}
+.temp span{display:block;margin-top:8px;font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#a9adb5}
+.temp.hot{text-align:right}
+.temp.hot b{color:#e0828b}
+.temp-arrow{color:#5f646d;padding-bottom:26px}
+.temp-arrow svg{width:28px;height:28px}
+.gauge{height:6px;border-radius:3px;background:#2b2f36;overflow:hidden}
+.gauge i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#8b8f97,var(--tape) 45%,var(--red));transform-origin:left;transform:scaleX(0)}
+.js .reveal.in .gauge i{transform:scaleX(1);transition:transform 1.6s var(--ease) .3s}
+.gauge-cap{margin-top:14px;color:#c9ccd2;font-size:.95rem;max-width:40rem}
+.feats{list-style:none;margin-top:34px;border-top:1px solid #2f343c}
+.feats li{display:grid;grid-template-columns:40px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid #2f343c}
+.feats .fi{width:40px;height:40px;border-radius:50%;background:#2a1e21;display:grid;place-items:center}
+.feats .fi svg{width:20px;height:20px;stroke:#e0828b}
+.feats h3{font-size:1.1rem;margin:2px 0 6px}
+.feats p{color:#b4b8bf;font-size:.95rem}
+.feats small{display:block;margin-top:6px;font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--tape)}
+.guarantee{margin-top:34px;display:grid;grid-template-columns:52px 1fr;gap:16px;padding:22px 20px;border-radius:var(--radius);background:#1d2025;border:1px solid #33373f;border-left:4px solid var(--tape)}
+.guarantee svg{width:44px;height:44px;stroke:var(--tape)}
+.guarantee h3{font-size:1.25rem;line-height:1.05}
+.guarantee p{margin-top:8px;color:#c9ccd2;font-size:.95rem}
+.guarantee ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.guarantee li{font-size:.8rem;font-weight:600;padding:4px 10px;border-radius:999px;background:#2b2f36;color:#e6e7ea}
+.guarantee .fine{margin-top:12px;font-size:.8rem;color:#8b8f97}
 
 /* Process */
 .process{background:var(--surface)}
@@ -262,6 +294,8 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
   .checks{columns:2;column-gap:32px;border-top:0}
   .checks li{break-inside:avoid}
   .themes{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;border-top:0}
+  .feats{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;border-top:0}
+  .feats li:nth-child(-n+2){border-top:1px solid #2f343c}
   .visit-card{display:grid;grid-template-columns:1fr 1fr}
   .map{height:auto;min-height:420px}
   .visit-info{padding:36px}
@@ -295,6 +329,7 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
   .proof{margin-top:30px;max-width:520px}
 
   section{padding:100px 0}
+  section[id]{scroll-margin-top:72px}
   .split{display:grid;grid-template-columns:1fr 1.5fr;gap:72px;align-items:start}
   .split .sec-head{position:sticky;top:110px}
 
@@ -311,6 +346,8 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
   .step{grid-template-columns:1fr;gap:14px;padding:0}
 
   .reviews-grid{display:grid;grid-template-columns:300px 1fr;gap:72px;align-items:start}
+  .paint-top{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:end}
+  .paint-top .sec-head{margin-bottom:0}
   blockquote{margin-top:0}
 }
 
@@ -319,6 +356,7 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
   .js .peel{color:var(--red)} .peel::after{display:none} .peel-line{transform:scaleX(1)}
   .hero-media img{transform:none}
   .js .reveal .tape{opacity:1;transform:rotate(-1.5deg)}
+  .gauge i{transform:scaleX(1)}
 }
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -332,6 +370,7 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
     </a>
     <ul class="nav-links">
       <li><a href="#services">Services</a></li>
+      <li><a href="#paint">Paint shop</a></li>
       <li><a href="#process">Process</a></li>
       <li><a href="#reviews">Reviews</a></li>
       <li><a href="#visit">Visit</a></li>
@@ -359,7 +398,7 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
         </h1>
       </div>
       <div class="hero-side">
-        <p class="lead">A family-owned body shop on Ash Street, fixing cars for more than 45 years. Collision damage, dents and paint done right, at a fair price, with help on your insurance claim.</p>
+        <p class="lead">A family-owned body shop on Ash Street, fixing cars for more than 45 years. Frame straightening, paint mixed in-house to match your car, and a PPG lifetime guarantee on the paint. Done right, at a fair price, with help on your insurance claim.</p>
         <div>
         <div class="hero-ctas">
           <a class="btn btn-red" href="tel:+18597279050">
@@ -390,7 +429,7 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
         <div class="tablist" role="tablist" aria-label="Services">
           <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="true">Collision repair <span class="n">01</span></button>
           <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Dents &amp; body <span class="n">02</span></button>
-          <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Paint &amp; touch-up <span class="n">03</span></button>
+          <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Paint &amp; refinish <span class="n">03</span></button>
           <button class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Insurance claims <span class="n">04</span></button>
         </div>
 
@@ -400,8 +439,8 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
               <span class="panel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#15171a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16v-3l2-5h10l3 4h2a1 1 0 0 1 1 1v3"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/><path d="M19 4l1.5 2M22 7.5h-2M16.5 3.5l.2 2"/></svg></span>
               <h3 class="h">Collision repair</h3>
             </div>
-            <p>After an accident, we look over the damage, explain what it needs in plain English and put the vehicle back the way it should be.</p>
-            <ul class="checks"><li>Front, rear and side impacts</li><li>Bumper &amp; panel repair or replacement</li><li>Doors, fenders &amp; quarter panels</li><li>Lights, trim &amp; mirrors</li></ul>
+            <p>After an accident, we look over the damage, explain what it needs in plain English and put the vehicle back the way it should be, starting with the structure underneath.</p>
+            <ul class="checks"><li>Frame &amp; unibody straightening on a Chief EZ Liner</li><li>Front, rear and side impacts</li><li>Bumper &amp; panel repair or replacement</li><li>Doors, fenders &amp; quarter panels</li><li>Paint matched on every collision repair</li><li>Lights, trim &amp; mirrors</li></ul>
           </div>
 
           <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
@@ -416,10 +455,10 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
           <div class="panel" role="tabpanel" id="p3" aria-labelledby="t3" hidden>
             <div class="panel-top">
               <span class="panel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#15171a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="8" height="5" rx="1.2"/><path d="M12 7.5v5h2v-5M13 12.5v2"/><path d="M10 18c1 1 5 1 6 0M8 21c2 1 8 1 10 0"/></svg></span>
-              <h3 class="h">Paint &amp; touch-up</h3>
+              <h3 class="h">Paint &amp; refinish</h3>
             </div>
-            <p>Scratches, chips and faded spots refinished and blended to match, from a single panel to a cosmetic refresh.</p>
-            <ul class="checks"><li>Scratch &amp; chip repair</li><li>Color matching &amp; blending</li><li>Single-panel refinishing</li><li>Cosmetic touch-ups</li></ul>
+            <p>We mix our own paint in the shop and match it to your car, then spray and bake it in a heated downdraft booth. Scratches, chips and faded spots, from one panel to a cosmetic refresh.</p>
+            <ul class="checks"><li>Paint mixed in-house to match</li><li>Heated Blowtherm downdraft booth</li><li>Sprayed at 75°F, baked at 140°F</li><li>PPG lifetime paint guarantee</li><li>Scratch &amp; chip repair</li><li>Single-panel refinishing</li></ul>
           </div>
 
           <div class="panel" role="tabpanel" id="p4" aria-labelledby="t4" hidden>
@@ -429,7 +468,51 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
             </div>
             <p>You shouldn't have to fight your insurer alone. We work directly with your insurance company so the repair keeps moving.</p>
             <ul class="checks"><li>Estimates for your claim</li><li>Direct contact with your adjuster</li><li>Supplements if hidden damage turns up</li><li>Out-of-pocket quotes, too</li></ul>
+            <p style="margin-top:16px">Whoever is paying, the repair is the same: same frame work, same booth, same PPG lifetime paint guarantee.</p>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PAINT SHOP ============ -->
+  <section id="paint" class="paint reveal">
+    <div class="wrap">
+      <div class="paint-top">
+        <div class="sec-head">
+          <span class="tape">Inside the paint shop</span>
+          <h2 class="h">Painted right.<br>Guaranteed for life.</h2>
+          <p class="sub">Every repair goes through the same booth with the same paint and the same guarantee, whether it's a bumper scuff or a whole side of the car.</p>
+        </div>
+        <div>
+          <div class="temps" aria-label="Painted at 75 degrees, baked at 140 degrees Fahrenheit">
+            <div class="temp"><b>75<sup>°F</sup></b><span>Spray</span></div>
+            <div class="temp-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></div>
+            <div class="temp hot"><b>140<sup>°F</sup></b><span>Bake</span></div>
+          </div>
+          <div class="gauge" aria-hidden="true"><i></i></div>
+          <p class="gauge-cap">Your car is painted at a steady 75°F inside a sealed, heated booth. Then the booth bakes the finish at 140°F to cure it hard, instead of leaving it to air-dry for days.</p>
+        </div>
+      </div>
+
+      <ul class="feats">
+        <li><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18M6 4v3M12 4v3M18 4v3"/><path d="M7 11l-1 3M12 11v3M17 11l1 3"/><path d="M4 20h16"/><path d="M8 17h8"/></svg></span>
+          <div><h3 class="h">Heated downdraft paint booth</h3><p>Filtered air flows down from the ceiling, over the car and out through the floor, pulling overspray and dust away from wet paint. That means a cleaner finish with fewer specks in it.</p><small>Blowtherm downdraft booth</small></div></li>
+        <li><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v10"/><circle cx="12" cy="17" r="4"/><path d="M8 7h3M8 10h3"/></svg></span>
+          <div><h3 class="h">Baked at 140°F</h3><p>Baking cures the paint all the way through, so it's tougher and ready sooner. You get a durable finish and your car back faster.</p><small>Spray 75°F · Bake 140°F</small></div></li>
+        <li><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-1 6H8z"/><path d="M8 9c-2 2-3 4-3 6a7 7 0 0 0 14 0c0-2-1-4-3-6"/><path d="M9 15h6"/></svg></span>
+          <div><h3 class="h">Paint mixed in-house to match</h3><p>We mix our own paint right here in the shop and match it to your car on every collision repair, so the new panel looks like it was never touched.</p><small>Paint to match on all collision work</small></div></li>
+        <li><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18"/><path d="M5 17V9l4-3h6l4 3v8"/><path d="M9 6v11M15 6v11"/><path d="M2 21h20"/></svg></span>
+          <div><h3 class="h">Frame repair done first</h3><p>Hidden structural damage gets fixed before any body or paint work. Our Chief EZ Liner frame machine pulls bent frames and unibodies back to factory dimensions, so panels line up and doors close the way they should.</p><small>Chief EZ Liner frame machine</small></div></li>
+      </ul>
+
+      <div class="guarantee">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+        <div>
+          <h3 class="h">PPG Lifetime Paint Guarantee</h3>
+          <p>Our refinish work is backed by PPG's Lifetime Limited Paint Performance Guarantee for as long as you own your vehicle. You leave with the warranty paperwork in hand.</p>
+          <ul aria-label="Covers problems such as"><li>Peeling</li><li>Cracking</li><li>Loss of gloss</li><li>Defective PPG paint</li></ul>
+          <p class="fine">Limited guarantee from PPG. Covers the refinished areas of your vehicle; full terms and conditions are on your warranty paperwork.</p>
         </div>
       </div>
     </div>
@@ -446,8 +529,8 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
       <ol class="steps">
         <li class="step"><span class="dot">1</span><div><h3 class="h">Call or stop by</h3><p>Ring the shop or pull in on Ash Street, Monday to Thursday, 8 to 5. Fridays, call first.</p></div></li>
         <li class="step"><span class="dot">2</span><div><h3 class="h">Get an estimate</h3><p>We look the damage over and give you an honest, straightforward quote.</p></div></li>
-        <li class="step"><span class="dot">3</span><div><h3 class="h">We handle it</h3><p>We coordinate with your insurer, then get to work on body and paint.</p></div></li>
-        <li class="step"><span class="dot">4</span><div><h3 class="h">Drive it home</h3><p>Pick it up looking like it should. If something's not right, bring it back.</p></div></li>
+        <li class="step"><span class="dot">3</span><div><h3 class="h">We handle it</h3><p>We coordinate with your insurer, straighten the structure if it needs it, then handle body and paint in our heated booth.</p></div></li>
+        <li class="step"><span class="dot">4</span><div><h3 class="h">Drive it home</h3><p>Pick it up looking like it should, with your PPG lifetime paint warranty paperwork. If something's not right, bring it back.</p></div></li>
       </ol>
     </div>
   </section>
@@ -487,6 +570,9 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
       <div>
         <details open><summary>Do you work with my insurance company?<span class="plus" aria-hidden="true"></span></summary><p>Yes. We work directly with your insurance company on collision claims, so you aren't stuck in the middle.</p></details>
         <details><summary>Can I get a quote without going through insurance?<span class="plus" aria-hidden="true"></span></summary><p>Absolutely. Plenty of customers pay out of pocket for smaller jobs like scratches, touch-ups or a mirror. Call or stop by for a quote.</p></details>
+        <details><summary>Is your paint work guaranteed?<span class="plus" aria-hidden="true"></span></summary><p>Yes. Our refinish work is covered by PPG's Lifetime Limited Paint Performance Guarantee for as long as you own the vehicle, and you get the warranty paperwork when you pick up your car. The full terms are on that paperwork.</p></details>
+        <details><summary>Will the new paint match the rest of my car?<span class="plus" aria-hidden="true"></span></summary><p>That's the goal on every job. We mix our own paint in the shop and match it to your car on all collision repairs, then spray and bake it in a heated downdraft booth.</p></details>
+        <details><summary>Can you fix frame damage?<span class="plus" aria-hidden="true"></span></summary><p>Yes. We straighten frames and unibodies on a Chief EZ Liner frame machine, pulling the structure back to factory dimensions before any body or paint work.</p></details>
         <details><summary>Do you do mechanical repairs?<span class="plus" aria-hidden="true"></span></summary><p>Our focus is auto body and collision damage. For engine, brake or electrical work we're happy to point you to a trusted shop nearby.</p></details>
         <details><summary>What are your hours?<span class="plus" aria-hidden="true"></span></summary><p>Monday through Thursday, 8:00 am to 5:00 pm. We're open some Fridays, so call first. Closed Saturday and Sunday.</p></details>
         <details><summary>Where exactly are you?<span class="plus" aria-hidden="true"></span></summary><p>513 Ash Street in Elsmere, in the Erlanger/Elsmere area of Northern Kentucky.</p></details>
