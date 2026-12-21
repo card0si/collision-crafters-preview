@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DT8TZS43N4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-DT8TZS43N4');
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Collision Crafters | Auto Body & Collision Repair · Elsmere, KY</title>
@@ -693,6 +702,18 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
     else { s.textContent = open ? 'Open now' : 'Closed now'; s.className = 'status ' + (open ? 'open' : 'closed'); }
   } catch (e) {}
   var yr = document.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
+})();
+</script>
+
+<script>
+/* GA4 lead events */
+(function(){
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href^="tel:"]'):null;
+    if(a&&typeof gtag==='function') gtag('event','phone_call_click',{link_url:a.href});
+    var d=e.target&&e.target.closest?e.target.closest('a[href*="maps/dir"]'):null;
+    if(d&&typeof gtag==='function') gtag('event','directions_click',{link_url:d.href});
+  },true);
 })();
 </script>
 </body>
