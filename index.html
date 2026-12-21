@@ -275,6 +275,10 @@ details p{padding:0 44px 20px 0;color:var(--ink-2)}
 .status.open{background:#e3f4e6;color:#1f7a34}.status.closed{background:var(--gray-1);color:var(--muted)}.status.call{background:#fdf3cc;color:#6f5400}
 .map{height:300px;background:var(--gray-1)}
 .map iframe{width:100%;height:100%;border:0;filter:grayscale(1) contrast(1.05) brightness(1.03)}
+.map-off{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font-size:.85rem;color:#5f6268}
+.map-off svg{width:34px;height:34px;color:var(--red)}
+.map-off .btn{font-family:var(--body);cursor:pointer;background:var(--surface)}
+.map iframe + .map-off{display:none}
 
 /* Footer */
 footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;color:var(--muted)}
@@ -288,6 +292,25 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
 .actionbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(244,243,240,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--gray-1);transform:translateY(110%);transition:transform .35s var(--ease)}
 .actionbar.show{transform:none}
 .actionbar .btn{min-height:48px;font-size:.95rem}
+
+/* Cookie notice: a small card held down with a strip of tape */
+.consent{position:fixed;z-index:45;right:20px;bottom:20px;width:min(390px,calc(100vw - 24px));padding:26px 20px 20px;background:var(--surface);border:1px solid var(--gray-2);border-radius:var(--radius);box-shadow:0 18px 40px -12px rgba(21,23,26,.35);animation:consent-in .45s .3s var(--ease) backwards;transition:bottom .35s var(--ease)}
+.consent[hidden]{display:none}
+.consent:focus{outline:0}
+.consent .tape{position:absolute;left:16px;top:-12px}
+.consent p{font-size:.95rem;line-height:1.5;color:var(--ink-2);margin-bottom:14px}
+.consent a{font-weight:600;white-space:nowrap}
+.consent a:hover{color:var(--red)}
+.consent-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.consent .btn{min-height:44px;font-family:var(--body);font-size:.95rem;cursor:pointer}
+@keyframes consent-in{from{opacity:0;transform:translateY(16px)}}
+.foot button{font:inherit;font-weight:600;color:var(--ink-2);background:none;border:0;cursor:pointer}
+.foot button:hover{color:var(--red)}
+.foot .legal-links{display:block}
+@media (max-width:979px){
+  .consent{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
+  body:has(.actionbar.show) .consent{bottom:calc(81px + env(safe-area-inset-bottom))}
+}
 
 /* ============ Tablet ============ */
 @media (min-width:640px){
@@ -613,7 +636,13 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
             </div>
           </div>
         </div>
-        <div class="map"><iframe title="Map to Collision Crafters, 513 Ash St, Elsmere, KY" loading="lazy" src="https://www.google.com/maps?q=513+Ash+St,+Elsmere,+KY+41018&output=embed"></iframe></div>
+        <div class="map" id="map" data-src="https://www.google.com/maps?q=513+Ash+St,+Elsmere,+KY+41018&output=embed">
+          <div class="map-off">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <button class="btn btn-line" type="button" id="mapShow">Show the map</button>
+            <p>It loads from Google, which may set cookies.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -623,7 +652,8 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
   <div class="wrap foot">
     <img class="foot-logo" src="logo.png" alt="Collision Crafters" width="729" height="200" loading="lazy">
     <span>© <span id="yr">2026</span> Collision Crafters, Inc. · 513 Ash St, Elsmere, KY 41018 · <a href="tel:+18597279050">(859) 727-9050</a></span>
-    <span class="credit">Website by <a href="https://kentonglobalgroup.com" rel="noopener">Kenton Global Group</a></span>
+    <span class="credit">Website by <a href="https://kentonglobalgroup.com" rel="noopener">Kenton Global Group</a>
+      <span class="legal-links"><a href="privacy/">Privacy policy</a> · <button type="button" id="cookieAgain">Cookie choices</button></span></span>
   </div>
 </footer>
 
@@ -631,6 +661,46 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
   <a class="btn btn-red" href="tel:+18597279050">Call now</a>
   <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&destination=513+Ash+St,+Elsmere,+KY+41018" target="_blank" rel="noopener">Directions</a>
 </nav>
+
+<section class="consent" id="consent" aria-label="Cookie choices" tabindex="-1" hidden>
+  <span class="tape" aria-hidden="true">Cookies</span>
+  <p>The map on this page comes from Google, which may set cookies. It stays off unless you accept. <a href="privacy/">Privacy policy</a></p>
+  <div class="consent-btns"><button class="btn btn-red" type="button" data-choice="accepted">Accept</button><button class="btn btn-line" type="button" data-choice="declined">Decline</button></div>
+</section>
+
+<script>
+/* Cookie notice. The Google map does not load until a visitor presses Accept (or "Show the map", for that visit only).
+   The choice is kept in this browser for 12 months; "Cookie choices" in the footer reopens the notice. */
+(function(){
+  var KEY='collision-crafters-cookie-choice', YEAR=365*24*60*60*1000;
+  var box=document.getElementById('consent'), again=document.getElementById('cookieAgain'), map=document.getElementById('map'), reopened=false;
+  function read(){
+    try{ var c=JSON.parse(localStorage.getItem(KEY)); return c&&Date.now()-c.at<YEAR?c.choice:null }catch(e){ return null }
+  }
+  function save(choice){ try{ localStorage.setItem(KEY,JSON.stringify({choice:choice,at:Date.now()})) }catch(e){} }
+  function showMap(){
+    if(map.querySelector('iframe')) return;
+    var f=document.createElement('iframe');
+    f.title='Map to Collision Crafters, 513 Ash St, Elsmere, KY'; f.loading='lazy'; f.src=map.dataset.src;
+    map.insertBefore(f,map.firstChild);
+  }
+  function hideMap(){ var f=map.querySelector('iframe'); if(f) f.remove(); }
+  function open(){ reopened=true; box.hidden=false; box.focus({preventScroll:true}); }
+  var choice=read();
+  if(choice==='accepted') showMap();
+  box.hidden=!!choice;
+  box.addEventListener('click',function(e){
+    var b=e.target.closest('[data-choice]'); if(!b) return;
+    save(b.dataset.choice);
+    if(b.dataset.choice==='accepted') showMap(); else hideMap();
+    box.hidden=true;
+    if(reopened){ again.focus({preventScroll:true}); reopened=false; }
+  });
+  document.getElementById('mapShow').addEventListener('click',showMap);
+  again.addEventListener('click',open);
+  if(location.hash==='#cookie-choices') open(); // linked from the privacy page
+})();
+</script>
 
 <script>
 (function(){
