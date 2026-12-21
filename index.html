@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google Analytics (G-DT8TZS43N4) loads from the cookie notice script at the end of the page, and only after a visitor accepts -->
 <title>Collision Crafters | Auto Body & Collision Repair · Elsmere, KY</title>
 <meta name="description" content="Collision Crafters: family-owned auto body and collision repair, 513 Ash St, Elsmere, KY, 45+ years. Chief EZ Liner frame repair, PPG lifetime paint guarantee.">
 <meta property="og:type" content="website">
@@ -664,20 +665,38 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
 
 <section class="consent" id="consent" aria-label="Cookie choices" tabindex="-1" hidden>
   <span class="tape" aria-hidden="true">Cookies</span>
-  <p>The map on this page comes from Google, which may set cookies. It stays off unless you accept. <a href="privacy/">Privacy policy</a></p>
+  <p>We'd like to use Google Analytics cookies to see how people find the shop, and show a Google map. Both stay off unless you accept. <a href="privacy/">Privacy policy</a></p>
   <div class="consent-btns"><button class="btn btn-red" type="button" data-choice="accepted">Accept</button><button class="btn btn-line" type="button" data-choice="declined">Decline</button></div>
 </section>
 
 <script>
-/* Cookie notice. The Google map does not load until a visitor presses Accept (or "Show the map", for that visit only).
+/* Cookie notice. Google Analytics does not load, and sets no cookies, until a visitor presses Accept.
+   The Google map does not load until a visitor presses Accept (or "Show the map", for that visit only).
    The choice is kept in this browser for 12 months; "Cookie choices" in the footer reopens the notice. */
 (function(){
-  var KEY='collision-crafters-cookie-choice', YEAR=365*24*60*60*1000;
+  // KEY ends in -2 because choices saved before Analytics was added covered only the map, so those visitors are asked again
+  var GA_ID='G-DT8TZS43N4', KEY='collision-crafters-cookie-choice-2', YEAR=365*24*60*60*1000;
   var box=document.getElementById('consent'), again=document.getElementById('cookieAgain'), map=document.getElementById('map'), reopened=false;
   function read(){
     try{ var c=JSON.parse(localStorage.getItem(KEY)); return c&&Date.now()-c.at<YEAR?c.choice:null }catch(e){ return null }
   }
   function save(choice){ try{ localStorage.setItem(KEY,JSON.stringify({choice:choice,at:Date.now()})) }catch(e){} }
+  function startAnalytics(){
+    window['ga-disable-'+GA_ID]=false;
+    if(window.gtag) return;
+    window.dataLayer=window.dataLayer||[];
+    window.gtag=function(){ window.dataLayer.push(arguments) };
+    window.gtag('js',new Date()); window.gtag('config',GA_ID);
+    var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID; document.head.appendChild(s);
+  }
+  function stopAnalytics(){
+    window['ga-disable-'+GA_ID]=true;
+    var host=location.hostname.replace(/^www\./,'');
+    document.cookie.split(';').forEach(function(c){
+      var name=c.split('=')[0].trim(); if(name.indexOf('_ga')!==0) return;
+      ['','; domain='+host,'; domain=.'+host].forEach(function(d){ document.cookie=name+'=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/'+d });
+    });
+  }
   function showMap(){
     if(map.querySelector('iframe')) return;
     var f=document.createElement('iframe');
@@ -687,18 +706,23 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
   function hideMap(){ var f=map.querySelector('iframe'); if(f) f.remove(); }
   function open(){ reopened=true; box.hidden=false; box.focus({preventScroll:true}); }
   var choice=read();
-  if(choice==='accepted') showMap();
+  if(choice==='accepted'){ startAnalytics(); showMap(); }
   box.hidden=!!choice;
   box.addEventListener('click',function(e){
     var b=e.target.closest('[data-choice]'); if(!b) return;
     save(b.dataset.choice);
-    if(b.dataset.choice==='accepted') showMap(); else hideMap();
+    if(b.dataset.choice==='accepted'){ startAnalytics(); showMap(); } else { stopAnalytics(); hideMap(); }
     box.hidden=true;
     if(reopened){ again.focus({preventScroll:true}); reopened=false; }
   });
   document.getElementById('mapShow').addEventListener('click',showMap);
   again.addEventListener('click',open);
   if(location.hash==='#cookie-choices') open(); // linked from the privacy page
+  // Count taps on the phone number, once Analytics is on
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href^="tel:"]'):null;
+    if(a&&window.gtag) window.gtag('event','phone_call_click',{link_url:a.href});
+  },true);
 })();
 </script>
 
