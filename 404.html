@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page Not Found | Collision Crafters, Elsmere, KY</title>
+<meta name="description" content="This page isn't on the Collision Crafters site. Call the shop at (859) 727-9050 or go back to the home page for services, hours and directions.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Page Not Found | Collision Crafters, Elsmere, KY">
+<meta property="og:description" content="This page isn't on the Collision Crafters site. Call the shop at (859) 727-9050 or go back to the home page for services, hours and directions.">
+<meta property="og:image" content="https://collision-crafters.com/og-home.png">
+<meta name="theme-color" content="#f4f3f0">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ Tokens ============ */
+:root{
+  --bg:#f4f3f0;        /* off-white */
+  --surface:#ffffff;
+  --gray-1:#ebeae6;
+  --gray-2:#d9d8d3;
+  --ink:#15171a;
+  --ink-2:#2b2e33;
+  --muted:#6b6e74;
+  --red:#93343e;      /* pulled from the logo */
+  --red-dk:#76262f;
+  --red-wash:#f6e9ea;
+  --tape:#f2c418;      /* masking-tape yellow, pulled from the photo */
+  --tape-dk:#c99f00;
+  --kraft:#c9b08a;     /* masking-paper tan */
+  --radius:10px;
+  --head:'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --body:'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --pad:20px;
+  --max:1160px;
+  --ease:cubic-bezier(.22,.8,.2,1);
+}
+
+/* ============ Base (mobile first) ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.h{font-family:var(--head);font-stretch:118%;font-weight:800;letter-spacing:-.01em;line-height:.98;text-transform:uppercase}
+.sub{color:var(--muted)}
+
+/* Tape label: the recurring signature detail */
+.tape{
+  display:inline-block;position:relative;font-family:var(--head);font-stretch:100%;font-weight:700;
+  font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);
+  background:var(--tape);padding:6px 14px 5px;transform:rotate(-1.5deg);
+  clip-path:polygon(0 8%,3% 0,6% 10%,9% 0,100% 0,97% 12%,100% 25%,97% 40%,100% 55%,97% 70%,100% 85%,97% 100%,0 100%,3% 85%,0 70%,3% 55%,0 40%,3% 25%);
+  box-shadow:0 1px 0 rgba(0,0,0,.04);
+}
+.tape::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 2px,transparent 2px 5px);pointer-events:none}
+/* ============ Header ============ */
+header{position:sticky;top:0;z-index:40;background:rgba(244,243,240,.86);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.scrolled{border-bottom-color:var(--gray-1)}
+header::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--red)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{display:flex;align-items:center;text-decoration:none}
+.logo img{height:40px;width:auto}
+.nav-links{display:none}
+.nav-call{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;transition:background .2s}
+.nav-call:hover{background:var(--red-dk)}
+.nav-call svg{width:18px;height:18px}
+.nav-call-label{display:none}
+
+/* Footer */
+footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;color:var(--muted)}
+.foot{display:flex;flex-direction:column;gap:8px}
+.foot-logo{height:44px;width:auto;margin-bottom:8px}
+.foot a{text-decoration:none;color:var(--ink-2);font-weight:600}
+.foot a:hover{color:var(--red)}
+.foot .credit{font-size:.8rem}
+
+
+/* ============ Policy ============ */
+.policy{padding:48px 0 64px}
+.policy h1{font-size:clamp(2rem,8vw,3.2rem);margin:14px 0 10px}
+.policy h2{font-size:1.15rem;margin:30px 0 8px}
+.policy .text{max-width:42rem}
+.policy p{margin-bottom:10px;color:var(--ink-2)}
+.policy .sub{color:#5f6268}
+.foot .legal-links{display:block}
+.foot-logo{align-self:flex-start}
+@media (min-width:640px){
+  :root{--pad:32px}
+  .foot{flex-direction:row;justify-content:space-between;align-items:center}
+  .foot-logo{margin-bottom:0;align-self:auto}
+}
+@media (min-width:980px){
+  .nav{height:72px}
+  .logo img{height:50px}
+  .nav-links{display:flex;gap:34px;list-style:none}
+  .nav-links a{text-decoration:none;font-weight:500;font-size:.95rem;color:var(--ink-2)}
+  .nav-links a:hover{color:var(--red)}
+  .nav-call{width:auto;height:auto;border-radius:999px;padding:12px 20px;display:inline-flex;gap:10px;align-items:center;text-decoration:none;font-weight:600}
+  .nav-call-label{display:inline}
+  .policy{padding:72px 0 100px}
+}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:999px;font-weight:600;font-size:1rem;text-decoration:none;border:1.5px solid transparent;margin:4px 6px 4px 0}
+.btn-red{background:var(--red);color:#fff}
+.btn-line{border-color:var(--gray-2);color:var(--ink)}
+.policy ul{margin:0 0 10px 20px;color:var(--ink-2)}
+.policy li{margin-bottom:4px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="Collision Crafters, home">
+      <img src="/logo.png" alt="Collision Crafters" width="729" height="200">
+    </a>
+    <ul class="nav-links">
+      <li><a href="/#services">Services</a></li>
+      <li><a href="/#paint">Paint shop</a></li>
+      <li><a href="/#process">Process</a></li>
+      <li><a href="/#reviews">Reviews</a></li>
+      <li><a href="/#visit">Visit</a></li>
+    </ul>
+    <a class="nav-call" href="tel:+18597279050" aria-label="Call Collision Crafters">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      <span class="nav-call-label">(859) 727-9050</span>
+    </a>
+  </div>
+</header>
+
+<main class="policy">
+  <div class="wrap"><div class="text">
+    <span class="tape">Page not found</span>
+    <h1 class="h">Sorry, that page isn't here.</h1>
+    <p>The link may be old or mistyped. You can still reach the shop: call <a href="tel:+18597279050">(859) 727-9050</a>, Monday to Thursday, 8 to 5. Fridays, call first.</p>
+    <p style="margin:22px 0"><a class="btn btn-red" href="tel:+18597279050">Call (859) 727-9050</a> <a class="btn btn-line" href="/">Back to the home page</a> <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&destination=513+Ash+St,+Elsmere,+KY+41018" target="_blank" rel="noopener">Directions</a></p>
+    <p><a href="/#services">Services</a> · <a href="/#visit">Visit the shop</a></p>
+  </div></div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <img class="foot-logo" src="/logo.png" alt="Collision Crafters" width="729" height="200" loading="lazy">
+    <span>© 2026 Collision Crafters, Inc. · 513 Ash St, Elsmere, KY 41018 · <a href="tel:+18597279050">(859) 727-9050</a></span>
+    <span class="credit">Website by <a href="https://kentonglobalgroup.com" rel="noopener">Kenton Global Group</a>
+      <span class="legal-links"><a href="/">Home</a> · <a href="/#cookie-choices">Cookie choices</a></span></span>
+  </div>
+</footer>
+
+<script>
+/* Google Analytics runs here only if the visitor already pressed Accept on the home page's cookie notice */
+(function(){
+  var GA_ID='G-DT8TZS43N4', KEY='collision-crafters-cookie-choice-2', YEAR=365*24*60*60*1000, c;
+  try{ c=JSON.parse(localStorage.getItem(KEY)) }catch(e){}
+  if(!c||c.choice!=='accepted'||Date.now()-c.at>=YEAR) return;
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){ window.dataLayer.push(arguments) };
+  window.gtag('js',new Date()); window.gtag('config',GA_ID);
+  var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID; document.head.appendChild(s);
+  document.addEventListener('click',function(e){
+    var a=e.target&&e.target.closest?e.target.closest('a[href^="tel:"]'):null;
+    if(a) window.gtag('event','phone_call_click',{link_url:a.href});
+  },true);
+})();
+</script>
+</body>
+</html>
