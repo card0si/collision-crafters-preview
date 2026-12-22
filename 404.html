@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google Analytics (G-DT8TZS43N4) loads on page load -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DT8TZS43N4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DT8TZS43N4');</script>
 <title>Page Not Found | Collision Crafters, Elsmere, KY</title>
 <meta name="description" content="This page isn't on the Collision Crafters site. Call the shop at (859) 727-9050 or go back to the home page for services, hours and directions.">
 <meta property="og:type" content="website">
@@ -148,23 +151,16 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
     <img class="foot-logo" src="/logo.png" alt="Collision Crafters" width="729" height="200" loading="lazy">
     <span>© 2026 Collision Crafters, Inc. · 513 Ash St, Elsmere, KY 41018 · <a href="tel:+18597279050">(859) 727-9050</a></span>
     <span class="credit">Website by <a href="https://kentonglobalgroup.com" rel="noopener">Kenton Global Group</a>
-      <span class="legal-links"><a href="/">Home</a> · <a href="/#cookie-choices">Cookie choices</a></span></span>
+      <span class="legal-links"><a href="/">Home</a> · <a href="/privacy/">Privacy policy</a></span></span>
   </div>
 </footer>
 
 <script>
-/* Google Analytics runs here only if the visitor already pressed Accept on the home page's cookie notice */
+/* Count taps on the phone number */
 (function(){
-  var GA_ID='G-DT8TZS43N4', KEY='collision-crafters-cookie-choice-2', YEAR=365*24*60*60*1000, c;
-  try{ c=JSON.parse(localStorage.getItem(KEY)) }catch(e){}
-  if(!c||c.choice!=='accepted'||Date.now()-c.at>=YEAR) return;
-  window.dataLayer=window.dataLayer||[];
-  window.gtag=function(){ window.dataLayer.push(arguments) };
-  window.gtag('js',new Date()); window.gtag('config',GA_ID);
-  var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID; document.head.appendChild(s);
   document.addEventListener('click',function(e){
     var a=e.target&&e.target.closest?e.target.closest('a[href^="tel:"]'):null;
-    if(a) window.gtag('event','phone_call_click',{link_url:a.href});
+    if(a&&window.gtag) window.gtag('event','phone_call_click',{link_url:a.href});
   },true);
 })();
 </script>

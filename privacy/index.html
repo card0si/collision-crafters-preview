@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google Analytics (G-DT8TZS43N4) loads on page load -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DT8TZS43N4"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-DT8TZS43N4');</script>
 <title>Privacy Policy | Collision Crafters</title>
 <meta name="description" content="How Collision Crafters in Elsmere, KY handles information from this website and from customers who call or visit the shop.">
 <meta name="robots" content="noindex,follow">
@@ -136,20 +139,20 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
     <p>Collision Crafters, Inc., 513 Ash St, Elsmere, KY 41018. We decide how the information described here is used. Call <a href="tel:+18597279050">(859) 727-9050</a>.</p>
 
     <h2 class="h">What we collect</h2>
-    <p>Nothing you type on this website, because it has no forms. We don't run ads on it either. We use Google Analytics only if you accept it, as described below.</p>
+    <p>Nothing you type on this website, because it has no forms. We don't run ads on it either. We use Google Analytics, as described below.</p>
     <p>When you call or stop by, we get what you give us: your name, contact details, vehicle details and, if you're making a claim, your insurance details. We use it to write your estimate and repair your vehicle.</p>
 
     <h2 class="h">Cookies, analytics and the map</h2>
-    <p>We use Google Analytics only if you press Accept on the cookie notice. It then sets cookies named _ga that can last up to two years, and tells us which pages are visited, how visitors found the site, roughly where they are, what device they use and when our phone number is tapped.</p>
-    <p>The map on our home page loads only if you press Accept or "Show the map". Google then receives your IP address and may set cookies.</p>
-    <p>If you decline, Google Analytics never loads, and the map stays off unless you press "Show the map". Your browser stores your choice for 12 months. You can <a href="../#cookie-choices">change it</a> any time.</p>
+    <p>This site uses Google Analytics to see how the site is used. It sets cookies named _ga that can last up to two years, and tells us which pages are visited, how visitors found the site, roughly where they are, what device they use and when our phone number is tapped.</p>
+    <p>The map on our home page loads from Google, which then receives your IP address and may set cookies.</p>
+    <p>This site is for customers in the United States.</p>
 
     <h2 class="h">Other companies involved</h2>
     <p>The lettering on this site loads from Google Fonts, so Google receives your IP address on every visit. The site is hosted on GitHub Pages, which logs visitors' IP addresses for security. See the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google</a> and <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub</a> privacy policies.</p>
     <p>If you ask us to work on an insurance claim, we share the repair details with your insurance company. We don't sell your information.</p>
 
     <h2 class="h">Our legal grounds</h2>
-    <p>Under GDPR, these are: steps you asked for before or during a repair (estimates and work), your consent (analytics cookies and the map), and our legitimate interest in a secure, working website (hosting and fonts).</p>
+    <p>Under GDPR, these are: steps you asked for before or during a repair (estimates and work), our legitimate interest in seeing how the site is used (analytics and the map), and our legitimate interest in a secure, working website (hosting and fonts).</p>
 
     <h2 class="h">How long we keep it</h2>
     <p>Only as long as we need it for the repair, the paint guarantee, and our tax and legal records.</p>
@@ -165,23 +168,16 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
     <img class="foot-logo" src="../logo.png" alt="Collision Crafters" width="729" height="200" loading="lazy">
     <span>© 2026 Collision Crafters, Inc. · 513 Ash St, Elsmere, KY 41018 · <a href="tel:+18597279050">(859) 727-9050</a></span>
     <span class="credit">Website by <a href="https://kentonglobalgroup.com" rel="noopener">Kenton Global Group</a>
-      <span class="legal-links"><a href="../">Home</a> · <a href="../#cookie-choices">Cookie choices</a></span></span>
+      <span class="legal-links"><a href="../">Home</a> · <a href="../privacy/">Privacy policy</a></span></span>
   </div>
 </footer>
 
 <script>
-/* Google Analytics runs here only if the visitor already pressed Accept on the home page's cookie notice */
+/* Count taps on the phone number */
 (function(){
-  var GA_ID='G-DT8TZS43N4', KEY='collision-crafters-cookie-choice-2', YEAR=365*24*60*60*1000, c;
-  try{ c=JSON.parse(localStorage.getItem(KEY)) }catch(e){}
-  if(!c||c.choice!=='accepted'||Date.now()-c.at>=YEAR) return;
-  window.dataLayer=window.dataLayer||[];
-  window.gtag=function(){ window.dataLayer.push(arguments) };
-  window.gtag('js',new Date()); window.gtag('config',GA_ID);
-  var s=document.createElement('script'); s.async=true; s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID; document.head.appendChild(s);
   document.addEventListener('click',function(e){
     var a=e.target&&e.target.closest?e.target.closest('a[href^="tel:"]'):null;
-    if(a) window.gtag('event','phone_call_click',{link_url:a.href});
+    if(a&&window.gtag) window.gtag('event','phone_call_click',{link_url:a.href});
   },true);
 })();
 </script>
