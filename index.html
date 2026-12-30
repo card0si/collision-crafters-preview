@@ -387,6 +387,7 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
       <li><a href="#process">Process</a></li>
       <li><a href="#reviews">Reviews</a></li>
       <li><a href="#visit">Visit</a></li>
+      <li><a href="/contact/">Contact</a></li>
     </ul>
     <a class="nav-call" href="tel:+18597279050" aria-label="Call Collision Crafters">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
@@ -420,7 +421,7 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
           <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&destination=513+Ash+St,+Elsmere,+KY+41018" target="_blank" rel="noopener">Directions</a>
         </div>
         <div class="proof">
-          <div><b>4.9<span class="star">★</span></b><span>28 Google reviews</span></div>
+          <div><b>4.9<span class="star">★</span></b><span>31 Google reviews</span></div>
           <div><b>45+</b><span>Years, family-owned</span></div>
           <div><b>M–Th</b><span>8 am – 5 pm<br>Fri: call first</span></div>
         </div>
@@ -555,7 +556,7 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
         <span class="tape">Google reviews</span>
         <div class="score" style="margin-top:18px">
           <b>4.9</b>
-          <div><span class="stars" aria-label="5 stars">★★★★★</span><small>From 28 reviews</small></div>
+          <div><span class="stars" aria-label="5 stars">★★★★★</span><small>From 31 reviews</small></div>
         </div>
         <a class="btn btn-line reviews-cta" href="https://www.google.com/maps/search/?api=1&query=Collision+Crafters+513+Ash+St+Elsmere+KY" target="_blank" rel="noopener">Read them on Google</a>
       </div>
@@ -634,7 +635,7 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
     <img class="foot-logo" src="logo.png" alt="Collision Crafters" width="729" height="200" loading="lazy">
     <span>© <span id="yr">2026</span> Collision Crafters, Inc. · 513 Ash St, Elsmere, KY 41018 · <a href="tel:+18597279050">(859) 727-9050</a></span>
     <span class="credit">Website by <a href="https://kentonglobalgroup.com" rel="noopener">Kenton Global Group</a>
-      <span class="legal-links"><a href="privacy/">Privacy policy</a></span></span>
+      <span class="legal-links"><a href="/contact/">Contact</a> · <a href="privacy/">Privacy policy</a></span></span>
   </div>
 </footer>
 
@@ -645,11 +646,13 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
 
 
 <script>
-/* Count taps on the phone number */
+/* Count taps on the phone number and Directions links */
 (function(){
   document.addEventListener('click',function(e){
     var a=e.target&&e.target.closest?e.target.closest('a[href^="tel:"]'):null;
     if(a&&window.gtag) window.gtag('event','phone_call_click',{link_url:a.href});
+    var d=e.target&&e.target.closest?e.target.closest('a[href*="google.com/maps/dir"]'):null;
+    if(d&&window.gtag) window.gtag('event','directions_click',{link_url:d.href});
   },true);
 })();
 </script>
