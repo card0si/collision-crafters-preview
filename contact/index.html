@@ -117,6 +117,14 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
 .policy ul{margin:0 0 10px 20px;color:var(--ink-2)}
 .policy li{margin-bottom:4px}
 </style>
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "101cjf1g3r0");
+</script>
 </head>
 <body>
 <header>
@@ -130,6 +138,7 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
       <li><a href="../#process">Process</a></li>
       <li><a href="../#reviews">Reviews</a></li>
       <li><a href="../#visit">Visit</a></li>
+      <li><a href="/contact/">Contact</a></li>
     </ul>
     <a class="nav-call" href="tel:+18597279050" aria-label="Call Collision Crafters">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
@@ -163,16 +172,18 @@ footer{padding:36px 0 28px;border-top:1px solid var(--gray-2);font-size:.85rem;c
     <img class="foot-logo" src="../logo.png" alt="Collision Crafters" width="729" height="200" loading="lazy">
     <span>© 2026 Collision Crafters, Inc. · 513 Ash St, Elsmere, KY 41018 · <a href="tel:+18597279050">(859) 727-9050</a></span>
     <span class="credit">Website by <a href="https://kentonglobalgroup.com" rel="noopener">Kenton Global Group</a>
-      <span class="legal-links"><a href="../">Home</a> · <a href="../privacy/">Privacy policy</a></span></span>
+      <span class="legal-links"><a href="../">Home</a> · <a href="/contact/">Contact</a> · <a href="../privacy/">Privacy policy</a></span></span>
   </div>
 </footer>
 
 <script>
-/* Count taps on the phone number */
+/* Count taps on the phone number and Directions links */
 (function(){
   document.addEventListener('click',function(e){
     var a=e.target&&e.target.closest?e.target.closest('a[href^="tel:"]'):null;
     if(a&&window.gtag) window.gtag('event','phone_call_click',{link_url:a.href});
+    var d=e.target&&e.target.closest?e.target.closest('a[href*="google.com/maps/dir"]'):null;
+    if(d&&window.gtag) window.gtag('event','directions_click',{link_url:d.href});
   },true);
 })();
 </script>
